@@ -1,49 +1,44 @@
 import { NavLink } from 'react-router-dom'
-import {
-  Clapperboard,
-  Home,
-  Compass,
-  TrendingUp,
-  Bookmark,
-  Info,
-} from 'lucide-react'
+import { Clapperboard } from 'lucide-react'
 
 import styles from './Navbar.module.css'
 
 const navigation = [
-  { to: '/', label: 'Home', icon: Home },
-  { to: '/movies', label: 'Explore', icon: Compass },
-  { to: '/trending', label: 'Trending', icon: TrendingUp },
-  { to: '/watchlist', label: 'Watchlist', icon: Bookmark },
-  { to: '/about', label: 'About', icon: Info },
+  { to: '/', label: 'Home' },
+  { to: '/movies', label: 'Explore' },
+  { to: '/trending', label: 'Trending' },
+  { to: '/watchlist', label: 'Watchlist' },
+  { to: '/about', label: 'About' },
 ]
 
-export default function Navbar() {
+export default function Navbar({ transparent = false }) {
   return (
-    <header className={styles.header}>
+    <header
+      className={`${styles.header} ${transparent ? styles.transparent : ''}`}
+    >
       <nav className={styles.nav} aria-label="Main navigation">
-        <NavLink to="/" className={styles.logo}>
-          <Clapperboard size={28} aria-hidden="true" />
+        <NavLink to="/" className={styles.logo} aria-label="WatchMan home">
+          <Clapperboard size={22} strokeWidth={2.25} aria-hidden="true" />
           <span>
             Watch<span className={styles.logoAccent}>Man</span>
           </span>
         </NavLink>
 
-        <div className={styles.links}>
-          {navigation.map(({ to, label, icon: Icon }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === '/'}
-              className={({ isActive }) =>
-                `${styles.link} ${isActive ? styles.active : ''}`
-              }
-            >
-              <Icon size={18} aria-hidden="true" />
-              <span>{label}</span>
-            </NavLink>
+        <ul className={styles.links}>
+          {navigation.map(({ to, label }) => (
+            <li key={to}>
+              <NavLink
+                to={to}
+                end={to === '/'}
+                className={({ isActive }) =>
+                  `${styles.link} ${isActive ? styles.active : ''}`
+                }
+              >
+                {label}
+              </NavLink>
+            </li>
           ))}
-        </div>
+        </ul>
       </nav>
     </header>
   )
