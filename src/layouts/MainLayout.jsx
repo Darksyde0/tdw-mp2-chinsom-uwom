@@ -15,7 +15,7 @@ export default function MainLayout() {
 
       <Navbar transparent={isHome} />
 
-      <main id="main" className={styles.main}>
+      <main id="main" className={isHome ? styles.mainFull : styles.main}>
         <Outlet />
       </main>
 
