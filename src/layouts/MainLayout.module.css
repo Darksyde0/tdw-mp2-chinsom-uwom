@@ -31,3 +31,9 @@
   margin: 0 auto;
   padding: var(--space-8) var(--gutter) var(--space-16);
 }
+
+/* Home: no padding, so the hero can reach the screen edges */
+.mainFull {
+  flex: 1;
+  width: 100%;
+}

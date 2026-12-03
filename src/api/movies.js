@@ -7,3 +7,13 @@ export async function getPopularMovies() {
 
   return response.json()
 }
+
+export async function getGenres() {
+  const response = await fetch('/api/genres')
+
+  if (!response.ok) {
+    throw new Error('Failed to load genres')
+  }
+
+  return response.json()
+}

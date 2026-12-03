@@ -1,5 +1,25 @@
+.section {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--space-12) var(--gutter) var(--space-16);
+}
+
 .heading {
   margin-bottom: var(--space-6);
   font-size: var(--text-2xl);
   font-weight: 700;
+}
+
+/* Same height as the hero, shown while the movies load */
+.heroPlaceholder {
+  min-height: min(100vh, 52rem);
+  margin-top: calc((var(--nav-height) + 1px) * -1);
+  background: var(--color-surface);
+}
+
+@media (max-width: 720px) {
+  .heroPlaceholder {
+    min-height: 32rem;
+    margin-top: 0;
+  }
 }
