@@ -27,9 +27,11 @@ export async function fetchFromTmdb(env, path, params = {}) {
     })
 
     if (!response.ok) {
+      // A movie that does not exist stays a 404; anything else is our problem
+      const status = response.status === 404 ? 404 : 502
       return Response.json(
         { message: 'TMDB request failed', upstreamStatus: response.status },
-        { status: 502 },
+        { status },
       )
     }
 
