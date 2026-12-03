@@ -1,35 +1,21 @@
 import { usePopularMovies } from '../hooks/usePopularMovies'
+import MovieGrid from '../components/MovieGrid'
+import LoadingGrid from '../components/LoadingGrid'
+import ErrorMessage from '../components/ErrorMessage'
+import styles from './Home.module.css'
 
 export default function Home() {
-  const { data, isPending, isError, error, refetch } = usePopularMovies()
-
-  if (isPending) {
-    return <p role="status">Loading movies...</p>
-  }
-
-  if (isError) {
-    return (
-      <section>
-        <p role="alert">{error.message}</p>
-        <button onClick={() => refetch()}>Try again</button>
-      </section>
-    )
-  }
+  const { data, isPending, isError, refetch } = usePopularMovies()
 
   return (
     <section>
-      <h1>Discover your next favourite movie</h1>
-      <p>Discover. Explore. Watch.</p>
+      <h1 className={styles.heading}>Popular movies</h1>
 
-      <h2>Popular Movies</h2>
+      {isPending && <LoadingGrid />}
 
-      <ul>
-        {data.results.map((movie) => (
-          <li key={movie.id}>
-            {movie.title} — {movie.vote_average.toFixed(1)}
-          </li>
-        ))}
-      </ul>
+      {isError && <ErrorMessage onRetry={() => refetch()} />}
+
+      {data && <MovieGrid movies={data.results} />}
     </section>
   )
 }
