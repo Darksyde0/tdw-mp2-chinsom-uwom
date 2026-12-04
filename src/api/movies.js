@@ -52,3 +52,14 @@ export async function getMovieDetails(id) {
 
   return response.json()
 }
+
+export async function getTrendingMovies(period, page) {
+  const params = new URLSearchParams({ period, page: String(page) })
+  const response = await fetch(`/api/movies/trending?${params}`)
+
+  if (!response.ok) {
+    throw new Error('Failed to load trending movies')
+  }
+
+  return response.json()
+}
