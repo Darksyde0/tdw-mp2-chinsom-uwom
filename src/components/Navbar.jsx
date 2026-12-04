@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import { Clapperboard } from 'lucide-react'
 
+import { useWatchlist } from '../hooks/useWatchlist'
 import styles from './Navbar.module.css'
 
 const navigation = [
@@ -12,6 +13,8 @@ const navigation = [
 ]
 
 export default function Navbar({ transparent = false }) {
+  const { watchlist } = useWatchlist()
+
   return (
     <header
       className={`${styles.header} ${transparent ? styles.transparent : ''}`}
@@ -35,6 +38,9 @@ export default function Navbar({ transparent = false }) {
                 }
               >
                 {label}
+                {to === '/watchlist' && watchlist.length > 0 && (
+                  <span className={styles.count}>{watchlist.length}</span>
+                )}
               </NavLink>
             </li>
           ))}
