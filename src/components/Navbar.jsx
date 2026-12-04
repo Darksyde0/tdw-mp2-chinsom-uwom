@@ -2,6 +2,7 @@ import { NavLink } from 'react-router-dom'
 import { Clapperboard } from 'lucide-react'
 
 import { useWatchlist } from '../hooks/useWatchlist'
+import { useSession } from '../hooks/useAuth'
 import styles from './Navbar.module.css'
 
 const navigation = [
@@ -14,6 +15,7 @@ const navigation = [
 
 export default function Navbar({ transparent = false }) {
   const { watchlist } = useWatchlist()
+  const { data: session } = useSession()
 
   return (
     <header
@@ -44,6 +46,23 @@ export default function Navbar({ transparent = false }) {
               </NavLink>
             </li>
           ))}
+
+          <li>
+            {session ? (
+              <NavLink
+                to="/account"
+                className={({ isActive }) =>
+                  `${styles.link} ${isActive ? styles.active : ''}`
+                }
+              >
+                Account
+              </NavLink>
+            ) : (
+              <NavLink to="/login" className={styles.login}>
+                VIP ACCESS
+              </NavLink>
+            )}
+          </li>
         </ul>
       </nav>
     </header>

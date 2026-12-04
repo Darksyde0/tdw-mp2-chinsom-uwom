@@ -1,0 +1,14 @@
+/* Same frosted glass as the watchlist button, so the two sit as a pair */
+.button {
+  composes: button from './WatchlistButton.module.css';
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.active svg {
+  color: var(--color-primary);
+  fill: var(--color-primary);
+}

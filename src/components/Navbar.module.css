@@ -132,3 +132,19 @@
   font-weight: 700;
   vertical-align: 1px;
 }
+
+/* "Log in" is the only outlined item, so it reads as an action */
+.login {
+  display: block;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.login:hover {
+  border-color: var(--color-primary);
+}

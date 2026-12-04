@@ -23,3 +23,34 @@
     margin-top: 0;
   }
 }
+
+/*
+  The hero fades from black into light grey, and the popular grid sits on
+  the light part. Redefining the colour tokens here switches every card
+  inside this band to dark text, with no change to MovieCard itself.
+*/
+.lightBand {
+  --color-text: #0a0a0b;
+  --color-muted: #52525b;
+  --color-surface: #e4e4e7;
+  --color-border: rgb(0 0 0 / 0.08);
+
+  padding-top: 6rem;
+  color: var(--color-text);
+
+  /* Eased fade: many small steps, slow at both ends, so no line shows */
+  background: linear-gradient(
+    180deg,
+    #0a0a0b 0,
+    #111112 1.6rem,
+    #222223 3.2rem,
+    #3d3d3e 4.8rem,
+    #5c5c5d 6.4rem,
+    #7f7f80 8rem,
+    #a2a2a3 9.6rem,
+    #c1c1c2 11.2rem,
+    #dcdcdd 12.8rem,
+    #ededee 14.4rem,
+    #f4f4f5 16rem
+  );
+}

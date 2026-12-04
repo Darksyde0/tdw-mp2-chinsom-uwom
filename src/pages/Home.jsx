@@ -35,10 +35,12 @@ export default function Home() {
     <>
       {featured.length > 0 && <HeroCarousel movies={featured} />}
 
-      <section className={styles.section}>
-        <h2 className={styles.heading}>Popular movies</h2>
-        <MovieGrid movies={data.results} />
-      </section>
+      <div className={styles.lightBand}>
+        <section className={styles.section}>
+          <h2 className={styles.heading}>Popular movies</h2>
+          <MovieGrid movies={data.results} />
+        </section>
+      </div>
     </>
   )
 }
