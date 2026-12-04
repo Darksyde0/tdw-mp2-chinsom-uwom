@@ -1,0 +1,136 @@
+.page {
+  max-width: 48rem;
+}
+
+.title {
+  font-size: var(--text-display);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.lead {
+  margin-top: var(--space-6);
+  font-size: var(--text-xl);
+  line-height: 1.55;
+  color: rgb(245 245 245 / 0.9);
+}
+
+.note {
+  margin-top: var(--space-4);
+  color: var(--color-muted);
+}
+
+.section {
+  margin-top: var(--space-16);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-border);
+}
+
+.heading {
+  margin-bottom: var(--space-6);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+}
+
+.text {
+  line-height: 1.7;
+  color: rgb(245 245 245 / 0.85);
+}
+
+.text a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-8) var(--space-12);
+}
+
+.features h3 {
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.features p {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  height: 2.75rem;
+  margin-top: var(--space-8);
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.button:hover {
+  background: var(--color-primary-hover);
+}
+
+.stack {
+  margin: var(--space-8) 0 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+}
+
+.row dt {
+  font-weight: 600;
+}
+
+.row dd {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.attribution {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.tmdbLogo {
+  flex: none;
+}
+
+.tmdbLogo img {
+  width: 9rem;
+}
+
+@media (max-width: 640px) {
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+
+  .attribution {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+}

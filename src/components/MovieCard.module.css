@@ -48,6 +48,7 @@
   letter-spacing: -0.01em;
   /* Long titles stop after two lines so the grid stays even */
   display: -webkit-box;
+  line-clamp: 2;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;

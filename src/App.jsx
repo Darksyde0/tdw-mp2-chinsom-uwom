@@ -6,6 +6,7 @@ import MovieDetails from './pages/MovieDetails'
 import Trending from './pages/Trending'
 import Watchlist from './pages/Watchlist'
 import About from './pages/About'
+import NotFound from './pages/NotFound'
 
 export default function App() {
   return (
@@ -17,7 +18,7 @@ export default function App() {
         <Route path="trending" element={<Trending />} />
         <Route path="watchlist" element={<Watchlist />} />
         <Route path="about" element={<About />} />
-        <Route path="*" element={<h1>Page not found</h1>} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   )
