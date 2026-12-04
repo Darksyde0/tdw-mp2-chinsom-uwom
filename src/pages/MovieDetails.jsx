@@ -4,6 +4,7 @@ import { Play, Star } from 'lucide-react'
 
 import { useMovieDetails } from '../hooks/useMovieDetails'
 import CastList from '../components/CastList'
+import WatchlistButton from '../components/WatchlistButton'
 import ErrorBoundary from '../components/ErrorBoundary'
 import ErrorMessage from '../components/ErrorMessage'
 import EmptyState from '../components/EmptyState'
@@ -128,6 +129,7 @@ export default function MovieDetails() {
                   Watch trailer
                 </button>
               )}
+              <WatchlistButton movie={movie} />
             </div>
           </div>
         </div>
