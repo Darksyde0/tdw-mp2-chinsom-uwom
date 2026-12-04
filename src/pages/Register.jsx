@@ -7,7 +7,7 @@ export default function Register() {
   const register = useRegister()
   const navigate = useNavigate()
 
-  if (session) return <Navigate to="/" replace />
+  if (session) return <Navigate to="/account" replace />
 
   return (
     <AuthForm
@@ -15,7 +15,7 @@ export default function Register() {
       subtitle="Save the movies you love and find them on any device."
       submitLabel="Create account"
       mutation={register}
-      onSuccess={() => navigate('/', { replace: true })}
+      onSuccess={() => navigate('/account', { replace: true })}
       switchText="Already have an account?"
       switchLabel="Log in"
       switchTo="/login"
