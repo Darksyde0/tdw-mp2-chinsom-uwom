@@ -11,17 +11,25 @@ export default function PosterCarousel({ movies, selectedIndex, onSelect }) {
     onSelect((selectedIndex - 1 + movies.length) % movies.length)
   const showNext = () => onSelect((selectedIndex + 1) % movies.length)
 
-  // Keep the selected poster visible when it changes (the browser scrolls, not React)
+  // Centre the selected poster by scrolling the strip sideways only.
+  // (scrollIntoView also scrolled the whole page back up to the hero.)
   useEffect(() => {
-    const selected = trackRef.current?.children[selectedIndex]
+    const track = trackRef.current
+    const selected = track?.children[selectedIndex]
+    if (!selected) return
+
     const reduceMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches
+    const trackBox = track.getBoundingClientRect()
+    const posterBox = selected.getBoundingClientRect()
 
-    selected?.scrollIntoView({
+    track.scrollTo({
+      left:
+        track.scrollLeft +
+        (posterBox.left - trackBox.left) -
+        (trackBox.width - posterBox.width) / 2,
       behavior: reduceMotion ? 'auto' : 'smooth',
-      block: 'nearest',
-      inline: 'center',
     })
   }, [selectedIndex])
 
