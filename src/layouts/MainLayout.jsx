@@ -5,7 +5,8 @@ import styles from './MainLayout.module.css'
 
 export default function MainLayout() {
   const { pathname } = useLocation()
-  const isHome = pathname === '/'
+  // Home and movie pages start with a big image under a transparent navbar
+  const hasHero = pathname === '/' || pathname.startsWith('/movies/')
 
   return (
     <div className={styles.layout}>
@@ -13,9 +14,9 @@ export default function MainLayout() {
         Skip to content
       </a>
 
-      <Navbar transparent={isHome} />
+      <Navbar transparent={hasHero} />
 
-      <main id="main" className={isHome ? styles.mainFull : styles.main}>
+      <main id="main" className={hasHero ? styles.mainFull : styles.main}>
         <Outlet />
       </main>
 

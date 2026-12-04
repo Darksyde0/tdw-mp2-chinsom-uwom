@@ -1,0 +1,45 @@
+.dialog {
+  width: min(64rem, 92vw);
+  max-width: none;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.85);
+  backdrop-filter: blur(4px);
+}
+
+.player {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: #000;
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.6);
+}
+
+.player iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.close {
+  position: absolute;
+  top: calc(var(--space-12) * -1);
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.08);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.close:hover {
+  background: rgb(255 255 255 / 0.18);
+}

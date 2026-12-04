@@ -40,3 +40,15 @@ export async function getExploreMovies({ q, genre, year, sort, page }) {
 
   return response.json()
 }
+
+export async function getMovieDetails(id) {
+  const response = await fetch(`/api/movies/${id}`)
+
+  if (!response.ok) {
+    const error = new Error('Failed to load this movie')
+    error.status = response.status
+    throw error
+  }
+
+  return response.json()
+}
